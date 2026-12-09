@@ -1,0 +1,17 @@
+[Unit]
+Description=ToDo Backend API
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/opt/todo-app/apps/backend
+EnvironmentFile=/opt/todo-app/apps/backend/.env
+ExecStart=/usr/bin/node /opt/todo-app/apps/backend/src/server.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,26 +1,25 @@
-# ToDo-APP (Multi-Tier)
+# ToDo-APP (Multi-Tier, EC2 Deployment Branch)
 
-This repository contains a multi-tier ToDo application built by the software team for cloud handover.
+This branch contains the non-containerized deployment path for EC2-based hosting.
 
 Architecture:
-- Frontend: React + Vite served by Nginx
-- Backend: Node.js + Express REST API
-- Database: PostgreSQL
+- Frontend: React + Vite static build served by Nginx on EC2
+- Backend: Node.js + Express REST API as a systemd service on EC2
+- Database: PostgreSQL (RDS recommended)
 
 ## Repository Structure
 
 - apps/frontend: React web client
 - apps/backend: Express API
 - db/init.sql: Database schema bootstrap
-- docker-compose.yml: Local full-stack orchestration
-- docs/DEPLOYMENT_HANDOVER.md: Deployment readiness and handover document
+- infra/ec2: EC2 deployment templates and bootstrap scripts
+- docs/DEPLOYMENT_HANDOVER.md: EC2 deployment readiness and handover document
 
-## Quick Start (Local)
+## Quick Start (Local Developer Run)
 
 Prerequisites:
 - Node.js 22+
 - npm 10+
-- Docker Desktop
 
 1. Install dependencies
 
@@ -35,17 +34,6 @@ npm run dev
 ```
 
 Frontend runs on http://localhost:5173 and backend on http://localhost:4000.
-
-3. Run full stack with Docker Compose
-
-```bash
-docker compose up --build
-```
-
-Services:
-- frontend: http://localhost:8080
-- backend: http://localhost:4000
-- postgres: localhost:5432
 
 ## Environment Variables
 
@@ -72,20 +60,20 @@ Frontend (.env):
 - PATCH /api/tasks/:id
 - DELETE /api/tasks/:id
 
-## Build and Run
+## Build and Run (Production Style)
 
 Build frontend:
 
 ```bash
-npm run build
+npm run build -w frontend
 ```
 
 Run backend:
 
 ```bash
-npm run start
+npm run start -w backend
 ```
 
-## Deployment Handover
+## EC2 Deployment Handover
 
-See docs/DEPLOYMENT_HANDOVER.md for production handover details, AWS mapping, readiness review, and go-live checklist.
+See docs/DEPLOYMENT_HANDOVER.md for non-containerized EC2 deployment steps, readiness checks, systemd setup, and go-live checklist.
