@@ -1,0 +1,27 @@
+{
+  "name": "todo-multitier-app",
+  "version": "1.0.0",
+  "description": "Multi-tier ToDo app with React frontend and Express/PostgreSQL backend",
+  "scripts": {
+    "dev": "npm run dev -w backend & npm run dev -w frontend",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:backend": "npm run dev -w backend",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "lint": "npm run lint -w frontend"
+  },
+  "keywords": [
+    "todo",
+    "multitier",
+    "react",
+    "express",
+    "postgres"
+  ],
+  "author": "Software Team",
+  "license": "ISC",
+  "private": true,
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend"
+  ]
+}
